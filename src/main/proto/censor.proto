@@ -1,0 +1,41 @@
+syntax = "proto3";
+
+package censor_check;
+
+option java_multiple_files = true;
+option java_package = "com.alfabank.grpc";
+option java_outer_classname = "CensorProto";
+
+service CensorCheckService {
+  rpc CensorCheck(CensorCheckRequest) returns (CensorCheckResponse) {}
+}
+
+message CensorCheckRequest {
+  string access_destination = 1;
+  string system_id = 2;
+  string message_id = 3;
+  MessageList messages = 4;
+  int32 max_completion_tokens = 5;
+}
+
+message MessageList {
+  repeated MessageText texts = 1;
+}
+
+message MessageText {
+  string content = 1;
+  string role = 2;
+}
+
+message CensorCheckResponse {
+  string access_destination = 1;
+  string system_id = 2;
+  string message_id = 3;
+  MessageList messages = 4;
+  int32 max_completion_tokens = 5;
+  string risk_level = 6;
+  string explanation = 7;
+  string session_id = 8;
+  int32 version = 9;
+  string model = 10;
+}

@@ -1,0 +1,55 @@
+# Maven build artifacts
+target/
+build/
+pom.xml.versionsBackup
+dependency-reduced-pom.xml
+
+# IDE files
+.idea/
+*.iml
+*.ipr
+*.iws
+.classpath
+.project
+.settings/
+.vscode/
+bin/
+
+# Log files
+*.log
+logs/
+
+# System files
+.DS_Store
+Thumbs.db
+
+# Compiled class files
+*.class
+
+# Generated sources
+generated/
+
+# Test files
+test-output/
+
+# Executable JARs (кроме финального shaded jar)
+*.jar
+!target/grpc-censor-stub-standalone.jar
+
+# Temporary files
+*.tmp
+*.bak
+*.swp
+*~
+*.orig
+
+# Environment files
+.env
+*.env
+
+# Other
+*.versionsBackup
+*.cache
+*.diff
+*.patch
+*.rej
